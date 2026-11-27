@@ -2,7 +2,7 @@
 title: SoloCUPS
 summary: Printer manager for Linux, a front end for CUPS.
 tags: [Python, PyQt6, CUPS, Linux]
-order: 4
+order: 5
 repo: https://github.com/Obscuratea/SoloCUPS
 image: /projects/solocups/screenshot.png
 imageAlt: SoloCUPS My Printers tab showing a ready network printer
