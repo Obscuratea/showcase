@@ -3,6 +3,7 @@ title: Vox Pro
 summary: The bigger Vox, with more channels and a plugin rack for LV2, CLAP and VST3. Now an AppImage.
 tags: [Rust, QML, PipeWire, Linux, AppImage]
 order: 2
+accent: '#ff86bd'
 repo: https://github.com/Obscuratea/vox-pro
 link: https://github.com/Obscuratea/vox-pro/releases/latest
 linkLabel: Download

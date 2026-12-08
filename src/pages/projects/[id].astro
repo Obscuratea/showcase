@@ -9,32 +9,37 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, tags, repo, link, linkLabel, image, imageAlt, gallery } = project.data;
+const { title, summary, tags, repo, link, linkLabel, image, imageAlt, gallery, accent } = project.data;
 ---
-<Base title={title} description={summary} image={image}>
-  <article class="project">
-    <a class="pill" href="/#projects">← All projects</a>
-    <h1 class="grad-text">{title}</h1>
-    <p class="lede">{summary}</p>
-    <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+<Base title={title} description={summary} image={image} accent={accent}>
+  <article class="project" style={`--c: ${accent}`}>
+    <a class="back" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
 
-    <div class="links">
-      {repo && <a class="pill primary" href={repo}>Source on GitHub</a>}
-      {link && <a class="pill" href={link}>{linkLabel}</a>}
-    </div>
+    <header class="project-head">
+      <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      <div class="links">
+        {link && <a class="pill primary" href={link}>{linkLabel}</a>}
+        {repo && <a class="pill" href={repo}>Source on GitHub</a>}
+      </div>
+    </header>
 
     {image && (
-      <figure class="shot shot-lg"><img src={image} alt={imageAlt} /></figure>
+      <figure class="holo holo-lg" data-tilt="3">
+        <img src={image} alt={imageAlt} />
+        <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+      </figure>
     )}
 
-    <div class="body"><Content /></div>
+    <div class="body panel"><Content /></div>
 
     {gallery.length > 0 && (
       <section aria-label="Screenshots">
-        <h2 class="section-title">Screenshots</h2>
+        <div class="section-label">Screenshots</div>
         <div class="gallery">
           {gallery.map((g) => (
-            <figure class="shot">
+            <figure class="shot-tile reveal" data-tilt="5">
               <img src={g.src} alt={g.alt} loading="lazy" />
               {g.caption && <figcaption>{g.caption}</figcaption>}
             </figure>

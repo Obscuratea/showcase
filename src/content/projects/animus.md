@@ -3,6 +3,7 @@ title: Animus
 summary: Anime and manga tracker that runs on your own computer, with no account.
 tags: [Python, HTML, Self-hosted]
 order: 4
+accent: '#7c9cff'
 repo: https://github.com/Obscuratea/animus-obscurus
 link: https://github.com/Obscuratea/animus-obscurus/releases/latest
 linkLabel: Latest release

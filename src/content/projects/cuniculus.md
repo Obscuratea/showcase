@@ -3,6 +3,7 @@ title: Cuniculus
 summary: Music visualizer for whatever your computer is playing, inspired by the rabbit-hole tunnel from Sonique.
 tags: [Python, PyQt6, OpenGL, PipeWire, Linux]
 order: 3
+accent: '#3ee6ff'
 repo: https://github.com/Obscuratea/cuniculus
 image: /projects/cuniculus/rabbit-hole.jpg
 imageAlt: Rabbit Hole visualizer, a twisting neon tunnel

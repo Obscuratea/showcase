@@ -3,6 +3,7 @@ title: Vox
 summary: Free audio mixer and router for Linux gamers and streamers, built on PipeWire. Now an AppImage.
 tags: [Rust, QML, PipeWire, Linux, AppImage]
 order: 1
+accent: '#ffb547'
 repo: https://github.com/Obscuratea/vox-obscurus
 link: https://github.com/Obscuratea/vox-obscurus/releases/latest
 linkLabel: Download

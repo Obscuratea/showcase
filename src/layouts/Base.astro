@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string; image?: string; }
+interface Props { title?: string; description?: string; image?: string; accent?: string; }
 const siteName = '8bin';
-const defaultDescription = 'Desktop software: two audio mixers, an anime tracker and a printer manager.';
-const { title, description = defaultDescription, image = '/og.png' } = Astro.props;
+const defaultDescription = 'Desktop software: two audio mixers, a music visualizer, an anime tracker and a printer manager.';
+const { title, description = defaultDescription, image = '/og.png', accent } = Astro.props;
 const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · Projects`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
@@ -15,9 +15,10 @@ const path = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#262626" />
+    <meta name="theme-color" content="#0b0912" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -29,8 +30,21 @@ const path = Astro.url.pathname;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body style={accent ? `--page-accent: ${accent}` : undefined}>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="spot" aria-hidden="true"></div>
+
+    <div class="hud" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${siteName} home`}>
@@ -45,13 +59,16 @@ const path = Astro.url.pathname;
           </svg>
           <span class="grad-text">bin</span>
         </a>
+        <span class="hud-meta" aria-hidden="true"><span class="dot"></span>8bin / projects · <span id="clock">--:--:--</span></span>
         <nav aria-label="Main">
           <a class="pill" href="/" aria-current={path === '/' || path.startsWith('/projects') ? 'page' : undefined}>Projects</a>
-          <a class="pill" href="https://links.8bin.net/">Social</a>
+          <a class="pill" href="https://links.8bin.net/">Social <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
+
     <main class="wrap"><slot /></main>
+
     <footer class="site-footer">
       <div class="wrap">
         <p class="support">Everything here is free. If you'd like to support it:</p>
@@ -59,8 +76,12 @@ const path = Astro.url.pathname;
           <a class="pill" href="https://ko-fi.com/obscuratea">Ko-fi</a>
           <a class="pill" href="https://www.patreon.com/cw/Obscuratea">Patreon</a>
         </div>
-        <p>© {new Date().getFullYear()} {siteName}</p>
+        <p class="copy">© {new Date().getFullYear()} {siteName} · Obscuratea</p>
       </div>
     </footer>
+
+    <script>
+      import '../scripts/fx';
+    </script>
   </body>
 </html>
