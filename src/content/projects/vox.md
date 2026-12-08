@@ -17,36 +17,26 @@ gallery:
   - { src: /projects/vox/light.png, alt: "Mixer in the Light theme", caption: "Light theme" }
 ---
 
-An audio mixer and router for Linux, for gaming, streaming and calls: split game, chat and music, send
-them to your headphones and to virtual mics for Discord and OBS, and clean up your voice on the way.
-The audio engine is Rust on PipeWire, and the interface is Qt Quick. Free, with no paid version.
-Previously named Vox Obscurus. Not affiliated with VB-Audio.
+An audio mixer for gaming, streaming and calls. Split game, chat and music, send them to your headphones
+and to virtual mics for Discord and OBS. Free. Rust on PipeWire, Qt Quick interface. Previously named
+Vox Obscurus.
 
-Made by Obscuratea, who designs Vox, decides what it does and how it looks, tests every release and
-publishes it. The code is written with Claude Code (an AI coding tool), and
-[how it is tested](https://github.com/Obscuratea/vox-obscurus/blob/main/TESTING.md) is public.
+Made by Obscuratea. The code is written with Claude Code;
+[how it's tested](https://github.com/Obscuratea/vox-obscurus/blob/main/TESTING.md).
 
 ## Install
 
-**Any distribution: the AppImage.** One file that runs on its own. Download
-`vox-obscurus-*-x86_64.AppImage` from the
-[releases](https://github.com/Obscuratea/vox-obscurus/releases/latest), make it runnable and start it.
-Its built-in updater replaces the file with each new version.
+- **Any distribution:** download the AppImage from the
+  [latest release](https://github.com/Obscuratea/vox-obscurus/releases/latest), make it runnable and start it.
+- **Arch-based:** the `.pkg.tar.zst` from the same page, with `sudo pacman -U`.
 
-**Arch, CachyOS, EndeavourOS, Manjaro:** the `.pkg.tar.zst` package from the same page, installed with
-`sudo pacman -U`.
+Needs PipeWire 0.3.77+ on a 64-bit x86 PC.
 
-Vox needs a system that uses PipeWire for its sound (0.3.77 or newer) on a 64-bit x86 PC. Most current
-distributions do; systems still on PulseAudio, such as Ubuntu 22.04, are not supported.
-
-## Tested on 7 distributions
-
-The AppImage is started in a fresh container of each distribution, with that distribution's
-own PipeWire, and checked that all of Vox's devices appear:
+## Tested on
 
 | Distribution | PipeWire | Result |
 | --- | --- | --- |
-| Ubuntu 24.04 LTS (also Linux Mint 22) | 1.0.5 | works |
+| Ubuntu 24.04 (also Mint 22) | 1.0.5 | works |
 | Ubuntu 25.10 | 1.4.7 | works |
 | Debian 13 | 1.4.2 | works |
 | Fedora 42 | 1.4.11 | works |
@@ -55,20 +45,12 @@ own PipeWire, and checked that all of Vox's devices appear:
 | openSUSE Tumbleweed | 1.6.11 | works |
 | Debian 12 | 0.3.65 | too old |
 
-Anyone can rerun it with `Scripts/test_appimage.sh`. Unit and interface tests run on every change, and
-CPU and memory are checked by hand before each release.
-
 ## Features
 
-- Hardware inputs (up to 5) and virtual inputs (up to 6): devices named *Vox Apps*, *Vox Media* and so on
-  that programs play into.
-- A outputs (up to 5) for headphones and speakers, and B outputs (up to 3): virtual mics such as
-  *Vox B1 (Mic)* for Discord, OBS and other programs.
-- Routing per input to any output, or from the Routing page.
-- Noise gate, bass, brightness, pitch and auto-duck on hardware inputs.
-- Six-band parametric EQ on every channel, a compressor on every input and a limiter on every output.
-- Mono and Dim on outputs, and recording any output to FLAC, WAV or Opus.
-- Solo, per-program mute, and dragging a program onto a virtual input.
-- Scenes, custom channel names, a tray icon, start with the computer and mute mics on screen lock.
-- Global shortcuts on KDE Plasma: push to talk, mute mics, next scene, show or hide.
-- Themes: Night, Glass, Light, Gold, or a picture as the background.
+- Up to 5 hardware inputs, 6 virtual inputs, 5 outputs and 3 virtual mics
+- Noise gate, bass, brightness, pitch and auto-duck on mics
+- Parametric EQ on every channel, compressor on inputs, limiter on outputs
+- Record any output to FLAC, WAV or Opus
+- Scenes, solo, per-program mute, drag-to-route
+- Tray icon and global shortcuts (KDE Plasma)
+- Themes: Night, Glass, Light, Gold, or a picture

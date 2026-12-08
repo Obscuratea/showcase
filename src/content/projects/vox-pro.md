@@ -15,37 +15,21 @@ gallery:
   - { src: /projects/vox-pro/routing.png, alt: "Routing page", caption: "Routing" }
 ---
 
-The larger sibling of Vox, for streaming and podcasting: everything in Vox, with more channels and a
-plugin rack. The audio engine is Rust on PipeWire, and the interface is Qt Quick. Free, like Vox.
+Everything in Vox, plus more channels and a plugin rack. Free.
 
-Made by Obscuratea, who designs it, tests every release and publishes it. The code is written with
-Claude Code (an AI coding tool), and
-[how it is tested](https://github.com/Obscuratea/vox-pro/blob/master/TESTING.md) is public.
+Made by Obscuratea. The code is written with Claude Code;
+[how it's tested](https://github.com/Obscuratea/vox-pro/blob/master/TESTING.md).
 
 ## Install
 
-**Any distribution: the AppImage.** Download `vox-pro-*-x86_64.AppImage` from the
-[releases](https://github.com/Obscuratea/vox-pro/releases/latest), make it runnable and start it. It
-updates itself.
+- **Any distribution:** download the AppImage from the
+  [latest release](https://github.com/Obscuratea/vox-pro/releases/latest), make it runnable and start it.
+- **Arch-based:** the `.pkg.tar.zst` from the same page, with `sudo pacman -U`.
 
-**Arch-based systems:** the `.pkg.tar.zst` package from the same page, installed with `sudo pacman -U`.
-
-Like Vox it needs PipeWire (0.3.77 or newer) on a 64-bit x86 PC, and it is tested the same way on
-Ubuntu, Debian, Fedora, Arch and openSUSE.
+Needs PipeWire 0.3.77+ on a 64-bit x86 PC. Tested on the same 7 distributions as Vox.
 
 ## Features
 
-Everything in Vox, plus:
-
-- Up to 6 hardware inputs, 8 virtual inputs, 6 outputs and 4 virtual mics.
-- A plugin rack on every channel: LV2, CLAP and VST3, up to six per channel, with a switch to bypass the
-  chain. Install plugins from your package manager or drop one onto the rack.
-
-Shared with Vox:
-
-- Noise gate, bass, brightness, pitch and auto-duck on hardware inputs.
-- Parametric EQ on every channel, a compressor on every input and a limiter on every output.
-- Recording any output to FLAC, WAV or Opus.
-- Routing page, solo, per-program mute, drag-to-route, scenes and custom channel names.
-- Tray icon, global shortcuts on KDE Plasma, start with the computer, mute mics on screen lock.
-- Themes: Gold, Night, Glass, Light, or a picture as the background.
+- Up to 6 hardware inputs, 8 virtual inputs, 6 outputs and 4 virtual mics
+- Plugin rack: LV2, CLAP and VST3, up to six per channel
+- Everything else in Vox: voice tools, parametric EQ, compressor, limiter, recording, scenes, themes
