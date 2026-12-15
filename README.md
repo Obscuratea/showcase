@@ -1,43 +1,29 @@
-# Astro Starter Kit: Minimal
+# Obscuratea Projects
+
+The portfolio site for Obscuratea's free desktop software.
+
+**Live site:** https://projects.8bin.net
+
+## What's on it
+
+- **Vox:** free audio mixer and router for Linux, built on PipeWire. For gamers and streamers.
+- **Vox Pro:** the bigger Vox, with more channels and a plugin rack (LV2, CLAP, VST3).
+- **Cuniculus:** music visualizer for whatever your computer is playing.
+- **Animus:** anime and manga tracker that runs on your own computer. No account needed.
+- **SoloCUPS:** simple printer manager for Linux, a front end for CUPS.
+
+## Run it locally
+
+Built with [Astro](https://astro.build). You need Node 22 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`npm run build` makes the finished site in `dist/`.
 
-## 🚀 Project Structure
+## Links
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- All my links: https://links.8bin.net
+- GitHub: https://github.com/Obscuratea
